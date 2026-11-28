@@ -50,6 +50,17 @@ export default function ScanGateForm({
       return;
     }
 
+    const hasAt = cleanEmail.includes("@");
+    const looksLikeUrl =
+      !hasAt && /^(https?:\/\/|www\.)|^[a-z0-9-]+(\.[a-z0-9-]+)+(\/|$)/i.test(cleanEmail);
+
+    if (looksLikeUrl) {
+      setError(
+        `That's a website, not an email — we already scanned ${scanDomain}. Enter the email address to send the results to.`
+      );
+      return;
+    }
+
     if (!EMAIL_REGEX.test(cleanEmail)) {
       setError("That address is missing an @ or a domain.");
       return;

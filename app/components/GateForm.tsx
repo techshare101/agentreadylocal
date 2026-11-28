@@ -50,6 +50,21 @@ export default function GateForm({
       return;
     }
 
+    // People paste the clinic URL here because it's the only field on screen.
+    // Say that plainly instead of "missing an @ or a domain" on a string that has a domain.
+    const hasAt = cleanEmail.includes("@");
+    const looksLikeUrl =
+      !hasAt && /^(https?:\/\/|www\.)|^[a-z0-9-]+(\.[a-z0-9-]+)+(\/|$)/i.test(cleanEmail);
+
+    if (looksLikeUrl) {
+      setError(
+        scannedDomain
+          ? `That's a website, not an email — we already have ${scannedDomain}. Enter the email address to send the audit to.`
+          : "That's a website, not an email. Enter the address to send the audit to, e.g. you@yourclinic.com."
+      );
+      return;
+    }
+
     if (!EMAIL_REGEX.test(cleanEmail)) {
       setError("That address is missing an @ or a domain.");
       return;
@@ -143,6 +158,12 @@ export default function GateForm({
           style={{ fontSize: "16px" }} // Mobile-first sizing: strictly >= 16px to prevent iOS Safari auto-zoom
           className="w-full px-4 py-3 rounded-lg border border-[#D4D8D2] bg-white font-sans text-[16px] text-[#191C1A] outline-none focus:border-[oklch(0.48_0.10_160)] focus:ring-2 focus:ring-[oklch(0.48_0.10_160)]/20 transition-all placeholder:text-[#8A8F87]"
         />
+        {scannedDomain ? (
+          <p className="text-[12px] text-[#3D423D] font-mono leading-snug">
+            Audit for <span className="font-semibold">{scannedDomain}</span> — the order link and
+            intake go to this email address.
+          </p>
+        ) : null}
       </div>
 
       <button
