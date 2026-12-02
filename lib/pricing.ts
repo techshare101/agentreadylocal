@@ -25,3 +25,25 @@ export const MULTI_LOCATION_PRICE_USD =
   Number.isFinite(rawMulti) && rawMulti > 0 ? Math.round(rawMulti) : 750;
 
 export const MULTI_LOCATION_PRICE_LABEL = `$${MULTI_LOCATION_PRICE_USD.toLocaleString("en-US")}`;
+
+/**
+ * Implementation prices. These must stay meaningfully above the audit, or the
+ * ladder collapses: an audit priced within a few dollars of the install makes
+ * the install look absurd and the audit look fake.
+ */
+const rawInstall = Number(process.env.NEXT_PUBLIC_INSTALL_PRICE_USD ?? 2997);
+const rawProfessional = Number(process.env.NEXT_PUBLIC_PROFESSIONAL_INSTALL_PRICE_USD ?? 5997);
+
+export const INSTALL_PRICE_USD =
+  Number.isFinite(rawInstall) && rawInstall > 0 ? Math.round(rawInstall) : 2997;
+
+export const INSTALL_PRICE_LABEL = `$${INSTALL_PRICE_USD.toLocaleString("en-US")}`;
+
+export const PROFESSIONAL_INSTALL_PRICE_USD =
+  Number.isFinite(rawProfessional) && rawProfessional > 0 ? Math.round(rawProfessional) : 5997;
+
+export const PROFESSIONAL_INSTALL_PRICE_LABEL = `$${PROFESSIONAL_INSTALL_PRICE_USD.toLocaleString("en-US")}`;
+
+/** What the client actually owes after the audit is credited 1:1. */
+export const INSTALL_BALANCE_USD = Math.max(INSTALL_PRICE_USD - AUDIT_PRICE_USD, 0);
+export const INSTALL_BALANCE_LABEL = `$${INSTALL_BALANCE_USD.toLocaleString("en-US")}`;
