@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import AgentReadyLogo from "../components/AgentReadyLogo";
 import { useRouter } from "next/navigation";
+import { AUDIT_PRICE_LABEL } from "@/lib/pricing";
 
 export default function GenerateReportPage() {
   const router = useRouter();
@@ -48,7 +49,7 @@ export default function GenerateReportPage() {
               Post-Payment Fulfillment Tool
             </span>
             <h1 className="font-serif text-[28px] font-medium text-[#191C1A]">
-              Generate Client Audit Report ($297 Delivery)
+              Generate Client Audit Report ({AUDIT_PRICE_LABEL} Delivery)
             </h1>
             <p className="text-[14px] text-[#5A6058] leading-[1.5]">
               Enter the practice details below to instantly generate their full 100-point Verified Audit report, scores, gap breakdown, and PDF export tool.

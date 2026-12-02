@@ -3,6 +3,8 @@
 // Uses the Resend REST API directly (no SDK dependency).
 // Never throws: an alert failure must never break the scan or the lead gate.
 
+import { AUDIT_PRICE_LABEL } from "@/lib/pricing";
+
 const RESEND_URL = "https://api.resend.com/emails";
 const TIMEOUT_MS = 4000;
 
@@ -125,7 +127,7 @@ export async function notifyScan(a: ScanAlert): Promise<void> {
 export async function notifyLead(a: LeadAlert): Promise<void> {
   const checkout = a.stage === "checkout_started";
   const subject = checkout
-    ? `💰 Checkout started ($297) — ${a.email}${a.domain ? ` · ${a.domain}` : ""}`
+    ? `💰 Checkout started (${AUDIT_PRICE_LABEL}) — ${a.email}${a.domain ? ` · ${a.domain}` : ""}`
     : `🔥 New AgentReady lead — ${a.domain} scored ${a.score}/100`;
   const html = shell(checkout ? `Checkout started — ${a.email}` : `New lead — ${a.domain}`, [
     ["Email", `<a style="color:#22d3ee" href="mailto:${esc(a.email)}">${esc(a.email)}</a>`],
@@ -133,7 +135,7 @@ export async function notifyLead(a: LeadAlert): Promise<void> {
     ["Domain", a.domain ? `<a style="color:#22d3ee" href="https://${esc(a.domain)}">${esc(a.domain)}</a>` : "—"],
     ["Score", a.domain ? `<b>${esc(a.score)}/100</b>${a.band ? ` · ${esc(a.band)}` : ""}` : "—"],
     ["Failed checks", failedList(a.failedChecks)],
-    ["Stage", esc(checkout ? "Checkout started — $297 audit" : "Unlocked fixes (scan gate)")],
+    ["Stage", esc(checkout ? `Checkout started — ${AUDIT_PRICE_LABEL} audit` : "Unlocked fixes (scan gate)")],
     ["Source", esc(source(a.referer, a.userAgent, a.fbclid))],
     ["UTM", esc([a.utmCampaign, a.utmContent].filter(Boolean).join(" / ") || "—")],
   ], `<p style="margin-top:20px"><a href="mailto:${esc(a.email)}?subject=${encodeURIComponent(a.domain ? `Your ${a.domain} AI visibility fixes` : "Your AgentReady audit")}" style="display:inline-block;padding:12px 20px;border-radius:10px;background:linear-gradient(90deg,#22d3ee,#a855f7,#ec4899);color:#fff;text-decoration:none;font-weight:600">Reply to lead →</a></p>`);

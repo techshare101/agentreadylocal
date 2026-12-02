@@ -5,6 +5,7 @@ import Link from "next/link";
 import AgentReadyLogo from "./components/AgentReadyLogo";
 import GateForm from "./components/GateForm";
 import ScanGateForm from "./components/ScanGateForm";
+import { AUDIT_PRICE_LABEL, AUDIT_PRICE_USD } from "@/lib/pricing";
 
 
 
@@ -85,7 +86,7 @@ export default function FunnelPage() {
     if (typeof window !== "undefined" && window.fbq) {
       window.fbq("track", "ViewContent", {
         content_name: "AgentReady MedSpa",
-        value: 297,
+        value: AUDIT_PRICE_USD,
         currency: "USD",
       });
     }
@@ -494,13 +495,13 @@ export default function FunnelPage() {
                 </div>
               )}
 
-              {/* $297 Offer CTA Directly Below Unlocked Findings */}
+              {/* Offer CTA directly below unlocked findings */}
               <button
                 type="button"
                 onClick={handleCheckoutClick}
                 className="w-full text-center p-3.5 rounded-lg bg-[#191C1A] text-white text-[14px] font-semibold hover:bg-black transition-all shadow-md hover:shadow-lg active:scale-[0.99] cursor-pointer"
               >
-                Get the full 100-point Verified Audit — $297 ↓
+                {`Get the full 100-point Verified Audit — ${AUDIT_PRICE_LABEL} ↓`}
               </button>
               <div className="text-[11.5px] text-[#8A8F87] text-center font-mono">
                 The full audit inspects markup and runs live query tests with timestamps &amp; evidence captures.
@@ -517,7 +518,7 @@ export default function FunnelPage() {
         </div>
       </section>
 
-      {/* $297 OFFER CARD MOVED UP, DIRECTLY UNDER SCANNER / GAPS */}
+      {/* Offer card moved up, directly under scanner / gaps */}
       <section id="pricing" className="max-w-[1080px] mx-auto px-4 sm:px-8 pt-2 pb-12">
         <div className="flex flex-col items-center text-center gap-3 mb-8">
           <div className="text-[12px] font-semibold tracking-[0.08em] uppercase text-[oklch(0.48_0.10_160)] font-mono bg-[oklch(0.96_0.03_160)] px-3 py-1 rounded-full">
@@ -542,7 +543,7 @@ export default function FunnelPage() {
               <div className="text-[12.5px] text-[#8A8F87]">Single Location Practice</div>
             </div>
             <div className="flex items-baseline gap-1.5">
-              <span className="font-serif text-[42px] font-bold text-[#191C1A]">$297</span>
+              <span className="font-serif text-[42px] font-bold text-[#191C1A]">{AUDIT_PRICE_LABEL}</span>
               <span className="text-[12px] text-[#8A8F87] font-mono">one-time</span>
             </div>
           </div>
@@ -563,7 +564,7 @@ export default function FunnelPage() {
           </div>
 
           <GateForm
-            buttonText="Order Verified Audit — $297"
+            buttonText={`Order Verified Audit — ${AUDIT_PRICE_LABEL}`}
             scannedDomain={scanDomain}
             scanScore={score}
           />
@@ -642,7 +643,7 @@ export default function FunnelPage() {
                   Single vs. Multi-Location Scope
                 </h4>
                 <p className="text-[13.5px] text-[#5A6058]">
-                  The <strong>$297 Verified Audit</strong> covers exactly one physical clinic location.
+                  The <strong>{AUDIT_PRICE_LABEL} Verified Audit</strong> covers exactly one physical clinic location.
                 </p>
                 <div className="p-4 bg-[#FAFAF7] rounded-xl border border-[#EDEFEA] flex flex-col gap-2">
                   <div className="font-bold text-[#191C1A] text-[13.5px]">
@@ -881,7 +882,7 @@ export default function FunnelPage() {
                 MetalMindTech Secure Checkout
               </span>
               <h3 className="font-serif text-[24px] font-medium text-[#191C1A]">
-                100-Point Verified Audit — $297
+                100-Point Verified Audit — {AUDIT_PRICE_LABEL}
               </h3>
               <p className="text-[13.5px] text-[#5A6058] leading-[1.5]">
                 Target domain: <strong className="text-[#191C1A] font-mono">{scanDomain || "yourmedspa.com"}</strong>
@@ -897,7 +898,7 @@ export default function FunnelPage() {
             </div>
 
             <GateForm
-              buttonText="Order Verified Audit — $297"
+              buttonText={`Order Verified Audit — ${AUDIT_PRICE_LABEL}`}
               onSuccess={() => setIsModalOpen(false)}
             />
           </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, FormEvent } from "react";
+import { AUDIT_PRICE_USD } from "@/lib/pricing";
 
 const EMAIL_REGEX = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
@@ -74,7 +75,7 @@ export default function ScanGateForm({
         ? crypto.randomUUID()
         : `event_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
 
-    // Fire Meta Pixel Lead event with value: 297 USD
+    // Fire Meta Pixel Lead event at the configured audit price
     if (typeof window !== "undefined" && window.fbq) {
       try {
         const testCode =
@@ -89,7 +90,7 @@ export default function ScanGateForm({
           "Lead",
           {
             content_name: "AgentReady MedSpa Free Scan",
-            value: 297,
+            value: AUDIT_PRICE_USD,
             currency: "USD",
           },
           pixelOptions

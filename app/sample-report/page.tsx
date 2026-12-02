@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import AgentReadyLogo from "../components/AgentReadyLogo";
+import { AUDIT_PRICE_LABEL } from "@/lib/pricing";
 import audit from "../../public/evidence/ARL-20260910-GR8SKIN-001/manifest.json";
 
 export const metadata: Metadata = {
@@ -145,7 +146,7 @@ export default function SampleReportPage() {
         <footer className="space-y-4 border-t border-[#E3E6E1] pt-6 text-sm leading-6 text-[#5A6058]">
           <p>{audit.relationship}</p>
           <p>The previous Lakeshore report (ARL-2026-0114) was a layout prototype. Its score and example findings have been withdrawn from this page.</p>
-          <p>AgentReady Local · MetalMindTech LLC<br />Verified Audit: $297 for one location. <Link href="/#pricing" className="underline underline-offset-4">View the full audit scope</Link>.</p>
+          <p>AgentReady Local · MetalMindTech LLC<br />Verified Audit: {AUDIT_PRICE_LABEL} for one location. <Link href="/#pricing" className="underline underline-offset-4">View the full audit scope</Link>.</p>
         </footer>
       </main>
     </div>
