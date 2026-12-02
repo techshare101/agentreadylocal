@@ -5,7 +5,7 @@ import Link from "next/link";
 import AgentReadyLogo from "./components/AgentReadyLogo";
 import GateForm from "./components/GateForm";
 import ScanGateForm from "./components/ScanGateForm";
-import { AUDIT_PRICE_LABEL, AUDIT_PRICE_USD } from "@/lib/pricing";
+import { AUDIT_PRICE_LABEL, AUDIT_PRICE_USD, INSTALL_BALANCE_LABEL, INSTALL_PRICE_LABEL } from "@/lib/pricing";
 
 
 
@@ -582,7 +582,7 @@ export default function FunnelPage() {
         {/* Secondary Enterprise Footnote */}
         <div className="mt-3 text-center text-[12px] text-[#8A8F87] font-mono max-w-[620px] mx-auto">
           Need full schema graph implementation or multi-location monitoring? <br />
-          <span className="text-[#3D423D] font-medium">Starter Install ($1,500)</span> and <span className="text-[#3D423D] font-medium">Monthly Monitoring ($249/mo)</span> options are detailed directly in your Audit report.
+          <span className="text-[#3D423D] font-medium">Starter Install ({INSTALL_PRICE_LABEL})</span> — your {AUDIT_PRICE_LABEL} audit is credited 1:1, leaving {INSTALL_BALANCE_LABEL} — and <span className="text-[#3D423D] font-medium">Monthly Monitoring ($249/mo)</span> are detailed directly in your Audit report.
         </div>
       </section>
 

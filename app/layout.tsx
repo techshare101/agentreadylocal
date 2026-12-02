@@ -3,7 +3,7 @@ import { Spectral, Public_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import MetaPixel from "./components/MetaPixel";
 import FunnelTracker from "./components/FunnelTracker";
-import { AUDIT_PRICE_USD } from "@/lib/pricing";
+import { AUDIT_PRICE_USD, INSTALL_PRICE_USD, PROFESSIONAL_INSTALL_PRICE_USD } from "@/lib/pricing";
 
 const spectral = Spectral({
   weight: ["400", "500", "600"],
@@ -64,13 +64,13 @@ const jsonLdSchema = {
         {
           "@type": "Offer",
           "name": "Starter Install",
-          "price": "1500",
+          "price": String(INSTALL_PRICE_USD),
           "priceCurrency": "USD"
         },
         {
           "@type": "Offer",
           "name": "Professional Install",
-          "price": "3500",
+          "price": String(PROFESSIONAL_INSTALL_PRICE_USD),
           "priceCurrency": "USD"
         }
       ]

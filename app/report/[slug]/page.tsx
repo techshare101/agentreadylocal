@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
 import AgentReadyLogo from "../../components/AgentReadyLogo";
+import { INSTALL_PRICE_LABEL, PROFESSIONAL_INSTALL_PRICE_LABEL } from "@/lib/pricing";
 
 interface ClinicData {
   name: string;
@@ -603,7 +604,7 @@ export default function DynamicReportPage() {
         {/* Footer Strip */}
         <div className="mt-[28px] border-t-2 border-[#191C1A] pt-4 flex flex-col md:flex-row justify-between gap-6 items-start md:items-center break-inside-avoid">
           <div className="text-[10.5pt] leading-[1.6] text-[#3D423D] max-w-[56ch]">
-            Next step: 20-minute walkthrough of this report, live re-test in front of you, and a fixed quote. Starter Install $1,500 · Professional $3,500 · Monitor from $249/mo.
+            Next step: 20-minute walkthrough of this report, live re-test in front of you, and a fixed quote. Starter Install {INSTALL_PRICE_LABEL} · Professional {PROFESSIONAL_INSTALL_PRICE_LABEL} · Monitor from $249/mo.
           </div>
           <div className="text-left md:text-right text-[10pt] leading-[1.7] text-[#5A6058] whitespace-nowrap font-mono">
             <div className="font-bold text-[#191C1A]">AgentReady Local</div>
