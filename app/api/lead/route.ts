@@ -1,5 +1,6 @@
 import { NextResponse, after } from 'next/server';
 import { notifyLead } from '@/lib/notify';
+import { AUDIT_PRICE_CENTS, AUDIT_PRICE_USD } from '@/lib/pricing';
 import Stripe from 'stripe';
 import { createClient } from '@supabase/supabase-js';
 
@@ -154,7 +155,7 @@ export async function POST(req: Request) {
       });
     }
 
-    // Instant checkout-intent alert ($297) — fires even if Stripe fails below
+    // Instant checkout-intent alert — fires even if Stripe fails below
     after(() =>
       notifyLead({
         ...alertMeta,
@@ -166,32 +167,64 @@ export async function POST(req: Request) {
 
     // 2. Create Stripe Checkout Session
     const stripeSecretKey = process.env.STRIPE_SECRET_KEY;
-    const siteUrl = (process.env.SITE_URL || 'https://agentreadylocal-pi.vercel.app').replace(/\/$/, '');
+    const siteUrl = (process.env.SITE_URL || 'https://agentready.metalmindtech.com').replace(/\/$/, '');
 
     if (!stripeSecretKey) {
-      // If Stripe secret key is missing, return fallback checkout URL or error
-      const fallbackUrl = process.env.NEXT_PUBLIC_STRIPE_CHECKOUT_URL || 'https://buy.stripe.com/7sY7sL9gL6gQ3Ft6qt3840n';
-      return NextResponse.json({ checkoutUrl: fallbackUrl });
+      // No secret key means we cannot create a session, so the only checkout is
+      // the operator-configured static Payment Link. Its amount lives in Stripe
+      // and cannot be verified from here — log the expected price every time so
+      // a mismatch is visible in the logs rather than discovered by a customer.
+      const fallbackUrl = process.env.NEXT_PUBLIC_STRIPE_CHECKOUT_URL;
+      if (fallbackUrl) {
+        console.warn(
+          '[CHECKOUT_FALLBACK] No STRIPE_SECRET_KEY — using static Payment Link. It must charge',
+          AUDIT_PRICE_USD, 'USD to match the page.'
+        );
+        return NextResponse.json({ checkoutUrl: fallbackUrl });
+      }
+      console.error('[CHECKOUT_UNAVAILABLE] No STRIPE_SECRET_KEY and no static Payment Link configured');
+      return NextResponse.json(
+        { error: 'Checkout is temporarily unavailable. Please try again shortly.' },
+        { status: 503 }
+      );
     }
 
     const stripe = new Stripe(stripeSecretKey);
     const priceId = process.env.STRIPE_PRICE_ID;
 
-    const lineItems = priceId
-      ? [{ price: priceId, quantity: 1 }]
-      : [
-          {
-            price_data: {
-              currency: 'usd',
-              product_data: {
-                name: 'AgentReady MedSpa — 100-Point Verified Audit',
-                description: 'Complete 100-point AI-readiness verification report with screenshots and fix plan.',
-              },
-              unit_amount: 29700, // $297.00 USD
+    let lineItems: Stripe.Checkout.SessionCreateParams.LineItem[];
+
+    if (priceId) {
+      // Guard against the classic drift: the Stripe price says one thing and the
+      // page says another. Log loudly; never charge an unverified amount silently.
+      try {
+        const price = await stripe.prices.retrieve(priceId);
+        if (price.unit_amount !== AUDIT_PRICE_CENTS) {
+          console.error('[PRICE_DRIFT] Stripe price does not match displayed price', {
+            priceId,
+            stripeAmount: price.unit_amount,
+            expected: AUDIT_PRICE_CENTS,
+          });
+        }
+      } catch (priceErr) {
+        console.warn('[PRICE_CHECK_FAILED]', priceErr);
+      }
+      lineItems = [{ price: priceId, quantity: 1 }];
+    } else {
+      lineItems = [
+        {
+          price_data: {
+            currency: 'usd',
+            product_data: {
+              name: 'AgentReady MedSpa — 100-Point Verified Audit',
+              description: 'Complete 100-point AI-readiness verification report with screenshots and fix plan.',
             },
-            quantity: 1,
+            unit_amount: AUDIT_PRICE_CENTS,
           },
-        ];
+          quantity: 1,
+        },
+      ];
+    }
 
     const session = await stripe.checkout.sessions.create({
       mode: 'payment',

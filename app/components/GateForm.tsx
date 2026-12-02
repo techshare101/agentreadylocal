@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, FormEvent } from "react";
+import { AUDIT_PRICE_LABEL, AUDIT_PRICE_USD } from "@/lib/pricing";
 
 const EMAIL_REGEX = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
@@ -13,7 +14,7 @@ interface GateFormProps {
 }
 
 export default function GateForm({
-  buttonText = "Run My Verified Audit — $297",
+  buttonText = `Run My Verified Audit — ${AUDIT_PRICE_LABEL}`,
   className = "",
   scannedDomain,
   scanScore,
@@ -88,7 +89,7 @@ export default function GateForm({
         window.fbq(
           "track",
           "InitiateCheckout",
-          { content_name: "AgentReady MedSpa", value: 297, currency: "USD" },
+          { content_name: "AgentReady MedSpa", value: AUDIT_PRICE_USD, currency: "USD" },
           pixelOptions
         );
       } catch (pxErr) {

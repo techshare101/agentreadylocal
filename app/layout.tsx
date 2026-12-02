@@ -3,6 +3,7 @@ import { Spectral, Public_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import MetaPixel from "./components/MetaPixel";
 import FunnelTracker from "./components/FunnelTracker";
+import { AUDIT_PRICE_USD } from "@/lib/pricing";
 
 const spectral = Spectral({
   weight: ["400", "500", "600"],
@@ -35,16 +36,16 @@ const jsonLdSchema = {
   "@graph": [
     {
       "@type": "SoftwareApplication",
-      "@id": "https://agentreadylocal-pi.vercel.app/#software",
+      "@id": "https://agentready.metalmindtech.com/#software",
       "name": "AgentReady Local",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "All",
       "description": "AI-Readiness surface scanner, 100-point verified audit, and machine-readable business fact implementation for medical spas and aesthetic practices.",
-      "url": "https://agentreadylocal-pi.vercel.app",
+      "url": "https://agentready.metalmindtech.com",
       "author": {
         "@type": "Organization",
         "name": "MetalMindTech LLC",
-        "url": "https://agentreadylocal-pi.vercel.app"
+        "url": "https://agentready.metalmindtech.com"
       },
       "offers": [
         {
@@ -56,9 +57,9 @@ const jsonLdSchema = {
         {
           "@type": "Offer",
           "name": "Verified Audit",
-          "price": "297",
+          "price": String(AUDIT_PRICE_USD),
           "priceCurrency": "USD",
-          "url": "https://agentreadylocal-pi.vercel.app/#pricing"
+          "url": "https://agentready.metalmindtech.com/#pricing"
         },
         {
           "@type": "Offer",
@@ -76,9 +77,9 @@ const jsonLdSchema = {
     },
     {
       "@type": "Organization",
-      "@id": "https://agentreadylocal-pi.vercel.app/#organization",
+      "@id": "https://agentready.metalmindtech.com/#organization",
       "name": "MetalMindTech LLC",
-      "url": "https://agentreadylocal-pi.vercel.app",
+      "url": "https://agentready.metalmindtech.com",
       "knowsAbout": ["AI Readiness", "GEO Search", "Schema Markup", "llms.txt", "Med Spa Optimization"]
     }
   ]
